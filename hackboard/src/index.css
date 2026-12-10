@@ -1,111 +1,337 @@
+/* ==========================================================================
+   HackBoard — Global design system
+   --------------------------------------------------------------------------
+   Every feature component should consume the tokens defined here instead of
+   hard-coding colours, spacing or radii. Teammates building Dashboard /
+   TaskManager / TeamManager only need these variables to stay consistent.
+   ========================================================================== */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* --- Brand palette --------------------------------------------------- */
+  --hb-primary: #6c3df4;
+  --hb-primary-hover: #5a2fd8;
+  --hb-primary-soft: rgba(108, 61, 244, 0.12);
+  --hb-primary-ring: rgba(108, 61, 244, 0.45);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --hb-accent: #12b5a5;
+  --hb-accent-soft: rgba(18, 181, 165, 0.14);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --hb-danger: #e2483d;
+  --hb-danger-soft: rgba(226, 72, 61, 0.14);
+  --hb-warning: #d98324;
+  --hb-warning-soft: rgba(217, 131, 36, 0.14);
+  --hb-success: #219a52;
+  --hb-success-soft: rgba(33, 154, 82, 0.14);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* --- Surfaces & text ------------------------------------------------- */
+  --hb-bg: #f5f6fb;
+  --hb-surface: #ffffff;
+  --hb-surface-alt: #fafaff;
+  --hb-surface-sunken: #eef0f7;
+  --hb-border: #e3e6f0;
+  --hb-border-strong: #cdd2e3;
+
+  --hb-text: #1c2033;
+  --hb-text-muted: #626a85;
+  --hb-text-subtle: #8d94ac;
+  --hb-text-inverse: #ffffff;
+
+  /* --- Typography ------------------------------------------------------ */
+  --hb-font-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --hb-font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  --hb-text-xs: 0.75rem;
+  --hb-text-sm: 0.875rem;
+  --hb-text-md: 1rem;
+  --hb-text-lg: 1.125rem;
+  --hb-text-xl: 1.375rem;
+  --hb-text-2xl: 1.75rem;
+
+  --hb-leading-tight: 1.25;
+  --hb-leading-normal: 1.55;
+
+  --hb-weight-regular: 400;
+  --hb-weight-medium: 500;
+  --hb-weight-semibold: 600;
+  --hb-weight-bold: 700;
+
+  /* --- Spacing scale (4px base) ---------------------------------------- */
+  --hb-space-1: 0.25rem;
+  --hb-space-2: 0.5rem;
+  --hb-space-3: 0.75rem;
+  --hb-space-4: 1rem;
+  --hb-space-5: 1.25rem;
+  --hb-space-6: 1.5rem;
+  --hb-space-8: 2rem;
+  --hb-space-10: 2.5rem;
+  --hb-space-12: 3rem;
+  --hb-space-16: 4rem;
+
+  /* --- Radii ----------------------------------------------------------- */
+  --hb-radius-sm: 6px;
+  --hb-radius-md: 10px;
+  --hb-radius-lg: 14px;
+  --hb-radius-xl: 20px;
+  --hb-radius-pill: 999px;
+
+  /* --- Elevation ------------------------------------------------------- */
+  --hb-shadow-xs: 0 1px 2px rgba(20, 24, 40, 0.06);
+  --hb-shadow-sm: 0 2px 6px rgba(20, 24, 40, 0.07);
+  --hb-shadow-md: 0 8px 20px rgba(20, 24, 40, 0.08);
+  --hb-shadow-lg: 0 18px 40px rgba(20, 24, 40, 0.12);
+
+  /* --- Layout ---------------------------------------------------------- */
+  --hb-sidebar-width: 260px;
+  --hb-sidebar-collapsed-width: 76px;
+  --hb-header-height: 64px;
+
+  /* --- Motion ---------------------------------------------------------- */
+  --hb-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --hb-duration-fast: 120ms;
+  --hb-duration-base: 200ms;
+
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* --------------------------------------------------------------------------
+   Base reset
+   -------------------------------------------------------------------------- */
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
 }
 
 body {
   margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  background: var(--hb-bg);
+  color: var(--hb-text);
+  font-family: var(--hb-font-sans);
+  font-size: var(--hb-text-md);
+  line-height: var(--hb-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--hb-text);
+  font-weight: var(--hb-weight-semibold);
+  line-height: var(--hb-leading-tight);
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: var(--hb-text-2xl);
 }
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: var(--hb-text-xl);
 }
+h3 {
+  font-size: var(--hb-text-lg);
+}
+h4 {
+  font-size: var(--hb-text-md);
+}
+
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+  color: var(--hb-primary);
+  text-decoration: none;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--hb-font-mono);
+  font-size: 0.9em;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   Focus visibility — consistent across every interactive component
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--hb-primary);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbars
+   -------------------------------------------------------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hb-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--hb-border-strong);
+  border: 3px solid transparent;
+  border-radius: var(--hb-radius-pill);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Shared primitives — reused by every feature component
+   -------------------------------------------------------------------------- */
+
+.hb-card {
+  background: var(--hb-surface);
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius-lg);
+  box-shadow: var(--hb-shadow-xs);
+}
+
+.hb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-1);
+  padding: 2px var(--hb-space-2);
+  border-radius: var(--hb-radius-pill);
+  background: var(--hb-surface-sunken);
+  color: var(--hb-text-muted);
+  font-size: var(--hb-text-xs);
+  font-weight: var(--hb-weight-medium);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.hb-badge--primary {
+  background: var(--hb-primary-soft);
+  color: var(--hb-primary);
+}
+.hb-badge--accent {
+  background: var(--hb-accent-soft);
+  color: var(--hb-accent);
+}
+.hb-badge--success {
+  background: var(--hb-success-soft);
+  color: var(--hb-success);
+}
+.hb-badge--warning {
+  background: var(--hb-warning-soft);
+  color: var(--hb-warning);
+}
+.hb-badge--danger {
+  background: var(--hb-danger-soft);
+  color: var(--hb-danger);
+}
+
+.hb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hb-space-2);
+  padding: var(--hb-space-2) var(--hb-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--hb-radius-md);
+  background: var(--hb-surface-sunken);
+  color: var(--hb-text);
+  font-size: var(--hb-text-sm);
+  font-weight: var(--hb-weight-medium);
+  cursor: pointer;
+  transition:
+    background var(--hb-duration-fast) var(--hb-ease),
+    border-color var(--hb-duration-fast) var(--hb-ease),
+    color var(--hb-duration-fast) var(--hb-ease),
+    transform var(--hb-duration-fast) var(--hb-ease);
+}
+
+.hb-button:hover {
+  background: var(--hb-border);
+}
+
+.hb-button:active {
+  transform: translateY(1px);
+}
+
+.hb-button--primary {
+  background: var(--hb-primary);
+  color: var(--hb-text-inverse);
+}
+
+.hb-button--primary:hover {
+  background: var(--hb-primary-hover);
+}
+
+.hb-button--ghost {
+  background: transparent;
+  border-color: var(--hb-border);
+  color: var(--hb-text-muted);
+}
+
+.hb-button--ghost:hover {
+  background: var(--hb-surface-alt);
+  border-color: var(--hb-border-strong);
+  color: var(--hb-text);
+}
+
+.hb-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Screen-reader-only helper */
+.hb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -1,121 +1,97 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useMemo, useState } from 'react'
+
+import Dashboard from './components/Dashboard'
+import Sidebar from './components/Sidebar'
+import TaskManager from './components/TaskManager'
+import TeamManager from './components/TeamManager'
+import { AppShellProvider } from './components/AppShellProvider'
+import { CloseIcon, MenuIcon } from './components/icons'
+import { NAV_ITEMS, VIEW_IDS } from './components/navigation'
 import './App.css'
 
+/**
+ * View registry.
+ *
+ * This is the single integration point between the shell and the feature
+ * components. A teammate replaces the placeholder implementation of their
+ * own file — the mapping below stays untouched.
+ */
+const VIEWS = {
+  [VIEW_IDS.DASHBOARD]: Dashboard,
+  [VIEW_IDS.TASKS]: TaskManager,
+  [VIEW_IDS.TEAM]: TeamManager,
+}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [activeView, setActiveView] = useState(VIEW_IDS.DASHBOARD)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
+  const ActiveView = VIEWS[activeView] ?? Dashboard
+
+  const activeNavItem = useMemo(
+    () => NAV_ITEMS.find((item) => item.id === activeView),
+    [activeView],
+  )
+
+  const shellValue = useMemo(
+    () => ({
+      activeView,
+      navigate: setActiveView,
+      navItems: NAV_ITEMS,
+    }),
+    [activeView],
+  )
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <AppShellProvider value={shellValue}>
+      <div className="hb-app">
+        <Sidebar
+          activeView={activeView}
+          onNavigate={setActiveView}
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+        />
 
-      <div className="ticks"></div>
+        <div className="hb-main">
+          <header className="hb-topbar">
+            <button
+              type="button"
+              className="hb-topbar__menu"
+              aria-label="Open navigation"
+              onClick={() => setIsSidebarOpen(true)}
+            >
+              <MenuIcon />
+            </button>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <div className="hb-topbar__context">
+              <span className="hb-topbar__eyebrow">Global AI Hackathon</span>
+              <span className="hb-topbar__current">
+                {activeNavItem?.label ?? 'Dashboard'}
+              </span>
+            </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            <div className="hb-topbar__actions">
+              <span className="hb-badge hb-badge--success">
+                <span className="hb-topbar__pulse" aria-hidden="true" />
+                All systems normal
+              </span>
+              <button
+                type="button"
+                className="hb-topbar__icon-button"
+                aria-label="Close navigation"
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <CloseIcon />
+              </button>
+            </div>
+          </header>
+
+          <main className="hb-content">
+            <ActiveView />
+          </main>
+        </div>
+      </div>
+    </AppShellProvider>
   )
 }
 
